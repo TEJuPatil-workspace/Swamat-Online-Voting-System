@@ -1,0 +1,709 @@
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #263746;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0f172a;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo-image {
+    height: 55px;
+    width: auto;
+    display: block;
+}
+
+/* Navbar Content */
+
+.navbar-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 45px;
+}
+
+/* Navigation Links */
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0 auto;
+}
+
+.menu li {
+    list-style: none;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #e2e8f0;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: #60a5fa;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: #60a5fa;
+    transition: 0.3s ease;
+}
+
+.menu a:hover::after,
+.menu a.active::after {
+    width: 100%;
+}
+
+/* Login and Register */
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.login-btn,
+.register-btn {
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.login-btn {
+    color: #ffffff;
+    border: 1px solid #64748b;
+    background: transparent;
+}
+
+.login-btn:hover {
+    background: #334155;
+    border-color: #94a3b8;
+}
+
+.register-btn {
+    color: #ffffff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+.register-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Hamburger Button */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 27px;
+    height: 3px;
+    margin: 5px 0;
+    background: #ffffff;
+    border-radius: 3px;
+    transition: 0.3s ease;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 10px 25px;
+    }
+
+    .navbar-content {
+        margin-left: 25px;
+    }
+
+    .menu {
+        gap: 20px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 70px;
+        padding: 10px 18px;
+        flex-wrap: wrap;
+    }
+
+    .logo-image {
+        height: 48px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Mobile Navbar Dropdown */
+
+    .navbar-content {
+        display: none;
+        flex: 0 0 100%;
+        width: 100%;
+        margin: 0;
+        padding: 12px 0 8px;
+        flex-direction: column;
+        align-items: stretch;
+        background: #0f172a;
+    }
+
+    .navbar-content.show {
+        display: flex;
+    }
+
+    .menu {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+    }
+
+    .menu li {
+        width: 100%;
+    }
+
+    .menu a {
+        display: block;
+        padding: 13px 10px;
+        border-bottom: 1px solid #334155;
+        font-size: 15px;
+    }
+
+    .menu a::after {
+        display: none;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+        background: #1e293b;
+        border-radius: 5px;
+    }
+
+    /* Mobile Login and Register */
+
+    .auth-buttons {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        padding: 15px 10px 8px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 9px 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 9px 14px;
+    }
+
+    .logo-image {
+        height: 43px;
+    }
+
+    .menu-toggle span {
+        width: 25px;
+    }
+
+}
+
+/* =====================================
+   HOME / HERO SECTION
+===================================== */
+
+.hero {
+    width: 100%;
+    padding: 35px 20px 50px;
+    text-align: center;
+}
+
+.hero-img {
+    display: block;
+    width: 85%;
+    max-width: 1000px;
+    height: auto;
+    margin: 0 auto 35px;
+    border-radius: 12px;
+}
+
+/* =====================================
+   FEATURE CARDS
+===================================== */
+
+.features {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.card {
+    width: 280px;
+    padding: 28px 22px;
+    background: #ffffff;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
+}
+
+.card h3 {
+    color: #174f78;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: #647786;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   HOW IT WORKS SECTION
+===================================== */
+
+.process-section {
+    padding: 65px 35px;
+    text-align: center;
+    background: #f4f8fb;
+}
+
+.main-title {
+    font-size: 36px;
+    color: #174f78;
+    margin-bottom: 12px;
+}
+
+.sub-title {
+    font-size: 22px;
+    color: #536b7c;
+    margin-bottom: 45px;
+}
+
+/* Process Cards */
+
+.process-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.process-card {
+    width: 210px;
+    min-height: 270px;
+    padding: 25px 15px;
+    position: relative;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.process-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
+}
+
+.process-step {
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    background: #1b6ea8;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.process-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.process-card h3 {
+    color: #174f78;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.process-card p {
+    color: #647786;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   PRIVACY POLICY SECTION
+===================================== */
+
+.privacy-section {
+    padding: 65px 30px;
+    background: #ffffff;
+}
+
+.privacy-container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #f4f8fb;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.privacy-container>h1 {
+    color: #174f78;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.privacy-item {
+    margin-bottom: 25px;
+}
+
+.privacy-item h2 {
+    color: #1b6ea8;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.privacy-item p,
+.privacy-item ul {
+    color: #536b7c;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.privacy-item ul {
+    padding-left: 25px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.site-footer {
+    width: 100%;
+    padding: 22px 15px;
+    text-align: center;
+    background: #174f78;
+    color: #ffffff;
+}
+
+.site-footer p {
+    font-size: 14px;
+}
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 10px 25px;
+    }
+
+    .menu {
+        gap: 20px;
+    }
+
+    .process-card {
+        width: 220px;
+    }
+
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+
+    .navbar {
+        min-height: 70px;
+        padding: 10px 18px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .logo-image {
+        height: 48px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Initially hide navigation */
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0;
+        padding-top: 12px;
+    }
+
+    /* JavaScript adds this class */
+
+    .menu.show {
+        display: flex;
+    }
+
+    .menu li {
+        width: 100%;
+    }
+
+    .menu a {
+        display: block;
+        padding: 13px 10px;
+        border-bottom: 1px solid #e5eaf0;
+        font-size: 15px;
+    }
+
+    .menu a::after {
+        display: none;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+        background: #eef6fc;
+        border-radius: 5px;
+    }
+
+    /* Authentication buttons */
+
+    .auth-buttons {
+        display: none;
+        width: 100%;
+        justify-content: flex-start;
+        padding: 15px 10px 10px;
+    }
+
+    .auth-buttons.show {
+        display: flex;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 25px 15px 40px;
+    }
+
+    .hero-img {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    /* Features */
+
+    .features {
+        gap: 18px;
+        margin-top: 10px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* Process */
+
+    .process-section {
+        padding: 45px 15px;
+    }
+
+    .main-title {
+        font-size: 30px;
+    }
+
+    .sub-title {
+        font-size: 19px;
+        margin-bottom: 30px;
+    }
+
+    .process-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    /* Privacy */
+
+    .privacy-section {
+        padding: 40px 15px;
+    }
+
+    .privacy-container {
+        padding: 25px 20px;
+    }
+
+    .privacy-container>h1 {
+        font-size: 27px;
+    }
+
+}
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 9px 14px;
+    }
+
+    .logo-image {
+        height: 43px;
+    }
+
+    .menu-toggle span {
+        width: 25px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 9px 16px;
+        font-size: 13px;
+    }
+
+    .main-title {
+        font-size: 27px;
+    }
+
+    .sub-title {
+        font-size: 17px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+
+    .privacy-container {
+        padding: 22px 16px;
+    }
+
+    .privacy-container>h1 {
+        font-size: 25px;
+    }
+
+    .privacy-item h2 {
+        font-size: 17px;
+    }
+
+    .privacy-item p,
+    .privacy-item ul {
+        font-size: 14px;
+    }
+
+    .site-footer p {
+        font-size: 12px;
+    }
+
+}

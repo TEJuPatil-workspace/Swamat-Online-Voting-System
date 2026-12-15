@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Online Voting System</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <div class="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/swamatLogo.png}" alt="SWAMAT Logo" class="logo-image">
+            </a>
+        </div>
+
+        <!-- Hamburger Button -->
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false"
+            aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation and Authentication -->
+        <div class="navbar-content" id="navbarContent">
+
+            <ul class="menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#privacy-policy">Privacy Policy</a></li>
+            </ul>
+
+            <div class="auth-buttons">
+                <a th:href="@{/login}" class="login-btn">Login</a>
+                <a th:href="@{/register}" class="register-btn">Register</a>
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+
+
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+
+        <img th:src="@{/images/home2.png}" class="hero-img" alt="Online Voting System">
+
+        <div class="features">
+
+            <div class="card">
+                <h3>Secure & Encrypted</h3>
+                <p>End-to-end security for every vote.</p>
+            </div>
+
+            <div class="card">
+                <h3>Accessible Anywhere</h3>
+                <p>Vote from your phone or desktop anytime.</p>
+            </div>
+
+            <div class="card">
+                <h3>Transparent & Verifiable</h3>
+                <p>View real-time participation and final results.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="process-section" id="how-it-works">
+
+        <h1 class="main-title">SWAMAT</h1>
+        <h2 class="sub-title">HOW ONLINE VOTING WORKS</h2>
+
+        <div class="process-container">
+
+            <div class="process-card">
+                <div class="process-step">1</div>
+                <img th:src="@{/images/w1.png}" alt="Register">
+                <h3>REGISTER</h3>
+                <p>Register with ID & Biometrics</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-step">2</div>
+                <img th:src="@{/images/w2.png}" alt="View Election">
+                <h3>VIEW ELECTION</h3>
+                <p>Explore Active Elections & Review Candidates</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-step">3</div>
+                <img th:src="@{/images/w3.png}" alt="Cast Vote">
+                <h3>CAST VOTE</h3>
+                <p>Cast your Vote on your Device</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-step">4</div>
+                <img th:src="@{/images/w4.png}" alt="Vote Encryption">
+                <h3>VOTE ENCRYPTION</h3>
+                <p>Vote is Encrypted End-to-End</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-step">5</div>
+                <img th:src="@{/images/w5.png}" alt="Verify and Tally">
+                <h3>VERIFY & TALLY</h3>
+                <p>Verify your vote on Public Ledger & View Results</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRIVACY POLICY SECTION -->
+    <section class="privacy-section" id="privacy-policy">
+
+        <div class="privacy-container">
+
+            <h1>Privacy Policy</h1>
+
+            <div class="privacy-item">
+                <h2>1. Introduction</h2>
+                <p>
+                    Welcome to SWAMAT Online Election System. Your privacy is important to us.
+                    This Privacy Policy explains how we collect, use, and protect your information
+                    when you use our platform.
+                </p>
+            </div>
+
+            <div class="privacy-item">
+                <h2>2. Information We Collect</h2>
+                <ul>
+                    <li>Full Name</li>
+                    <li>Email Address</li>
+                    <li>Voter ID / Unique Identification</li>
+                    <li>Login Credentials (encrypted)</li>
+                </ul>
+            </div>
+
+            <div class="privacy-item">
+                <h2>3. How We Use Your Information</h2>
+                <p>The collected data is used to:</p>
+                <ul>
+                    <li>Authenticate users securely</li>
+                    <li>Allow voting participation</li>
+                    <li>Prevent fraud and duplicate voting</li>
+                    <li>Improve system security and performance</li>
+                </ul>
+            </div>
+
+            <div class="privacy-item">
+                <h2>4. Data Security</h2>
+                <p>
+                    We use encryption and secure authentication mechanisms to protect your data.
+                    Passwords are stored using hashing algorithms (e.g., BCrypt).
+                </p>
+            </div>
+
+            <div class="privacy-item">
+                <h2>5. Confidentiality of Votes</h2>
+                <p>
+                    Your vote is completely anonymous. Once submitted, it cannot be linked back
+                    to your identity.
+                </p>
+            </div>
+
+            <div class="privacy-item">
+                <h2>6. Data Sharing</h2>
+                <p>
+                    We do not sell, trade, or share your personal information with third parties
+                    unless required by law.
+                </p>
+            </div>
+
+            <div class="privacy-item">
+                <h2>7. Cookies</h2>
+                <p>
+                    Our system may use cookies to maintain session and improve user experience.
+                </p>
+            </div>
+
+            <div class="privacy-item">
+                <h2>8. User Responsibilities</h2>
+                <ul>
+                    <li>Keep your login credentials confidential</li>
+                    <li>Do not share your account</li>
+                    <li>Report suspicious activity immediately</li>
+                </ul>
+            </div>
+
+            <div class="privacy-item">
+                <h2>9. Changes to Policy</h2>
+                <p>
+                    We may update this Privacy Policy from time to time.
+                    Changes will be posted on this page.
+                </p>
+            </div>
+
+            <div class="privacy-item">
+                <h2>10. Contact Us</h2>
+                <p>
+                    For any queries, contact us at:
+                    <b>support@swamat.com</b>
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>© 2026 SWAMAT Election System. All Rights Reserved.</p>
+    </footer>
+
+
+    <script th:src="@{/js/script.js}"></script>
+
+</body>
+
+</html>

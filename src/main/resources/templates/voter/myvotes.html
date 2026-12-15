@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - My Votes</title>
+
+    <link rel="stylesheet" th:href="@{/css/voter/myvotes.css}">
+    <script th:src="@{/js/voter/myvotes.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <a th:href="@{/voter/elections}" class="logo-link">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="SWAMAT Logo"
+                 class="logo-img">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <nav class="nav-links">
+                <a th:href="@{/voter/elections}">Elections</a>
+                <a th:href="@{/voter/myvotes}" class="active">My Votes</a>
+            </nav>
+
+            <div class="user">
+
+                <div class="user-avatar">
+                    <span th:text="${#strings.substring(voter.fullName, 0, 1)}">V</span>
+                </div>
+
+                <span class="user-name">
+                    Welcome,
+                    <strong th:text="${voter.fullName}">Voter</strong>
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button class="logout-btn" type="submit">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Section -->
+    <main class="page">
+
+        <div class="page-header">
+
+            <h1>My Voting History</h1>
+
+            <p>
+                View your previous election participation
+                and download your voting confirmation receipts.
+            </p>
+
+        </div>
+
+
+        <!-- Voting Summary -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3 th:text="${totalVotes}">0</h3>
+                <p>Total Elections Participated</p>
+            </div>
+
+            <div class="summary-card">
+                <h3 th:text="${totalVotes}">0</h3>
+                <p>Successful Votes</p>
+            </div>
+
+        </section>
+
+
+        <!-- Voting History Table -->
+        <section class="history-section">
+
+            <h2>Voting Records</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Election Name</th>
+                            <th>Voting Date</th>
+                            <th>Voting Time</th>
+                            <th>Status</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="vote, stat : ${votes}">
+
+                            <td th:text="${stat.count}">1</td>
+
+                            <td th:text="${vote.election.electionName}">
+                                Election Name
+                            </td>
+
+                            <td th:text="${#temporals.format(vote.votedAt, 'dd MMM yyyy')}">
+                                Voting Date
+                            </td>
+
+                            <td th:text="${#temporals.format(vote.votedAt, 'hh:mm a')}">
+                                Voting Time
+                            </td>
+
+                            <td>
+                                <span class="status successful">
+                                    Successful
+                                </span>
+                            </td>
+
+                            <td>
+                                <a th:href="@{/voter/voting-success(voteId=${vote.id})}"
+                                   class="receipt-btn">
+                                    View Receipt
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <!-- Empty History -->
+                        <tr th:if="${#lists.isEmpty(votes)}">
+                            <td colspan="6" class="empty-history">
+                                You have not participated in any elections yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Back Button -->
+        <div class="back-section">
+
+            <a th:href="@{/voter/elections}" class="back-btn">
+                Back to Elections
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Edit Election</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin/add-election.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script th:src="@{/js/admin/add-election.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="topbar">
+
+        <div class="logo">
+            <a th:href="@{/admin/dashboard}">
+                <img th:src="@{/images/swamatLogo.png}" alt="SWAMAT Logo" class="logo-image">
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation"
+            aria-controls="navbarContent" aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <div class="nav-links">
+                <a th:href="@{/admin/dashboard}">Dashboard</a>
+                <a th:href="@{/admin/elections}" class="active">Manage Elections</a>
+                <a th:href="@{/admin/parties}">Manage Parties</a>
+                <a th:href="@{/admin/candidates}">Candidates</a>
+                <a th:href="@{/admin/voters}">Voters</a>
+                <a th:href="@{/admin/results}">Results</a>
+            </div>
+
+            <div class="user">
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="page">
+
+        <div class="page-heading">
+            <div>
+                <h1>Edit Election</h1>
+                <p>Update the existing election information.</p>
+            </div>
+
+            <a th:href="@{/admin/elections}" class="back-btn">
+                Back to Elections
+            </a>
+        </div>
+
+        <section class="form-card">
+
+            <div class="form-header">
+                <h2>Election Information</h2>
+                <p>Update the required details below.</p>
+            </div>
+
+            <form id="electionForm" th:action="@{/admin/edit-election/{id}(id=${election.id})}" method="post">
+
+                <!-- CSRF Security Token -->
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <!-- Error Message -->
+                <div th:if="${error}" class="error-message" th:text="${error}">
+                </div>
+
+                <!-- Success Message -->
+                <div th:if="${success}" class="success-message" th:text="${success}">
+                </div>
+
+                <!-- Election Name -->
+                <div class="form-group">
+                    <label for="electionName">Election Name *</label>
+
+                    <input type="text" id="electionName" name="electionName" th:value="${election.electionName}"
+                        placeholder="Enter election name" maxlength="150" required>
+                </div>
+
+                <!-- Election Category -->
+                <div class="form-group">
+                    <label for="electionType">Election Category *</label>
+
+                    <select id="electionType" th:data-existing-type="${election.electionType}" required>
+
+                        <option value="">Select election category</option>
+
+                        <option value="Student Elections">Student Elections</option>
+                        <option value="College and University Elections">College and University Elections</option>
+                        <option value="Government and Public Elections">Government and Public Elections</option>
+                        <option value="Government Employee Elections">Government Employee Elections</option>
+                        <option value="Corporate and Company Elections">Corporate and Company Elections</option>
+                        <option value="Organization and Association Elections">Organization and Association Elections
+                        </option>
+                        <option value="Housing Society Elections">Housing Society Elections</option>
+                        <option value="Political Party Elections">Political Party Elections</option>
+                        <option value="Sports Elections">Sports Elections</option>
+
+                        <option value="Other Elections" th:selected="${!#strings.equals(election.electionType, 'Student Elections')
+                                    and !#strings.equals(election.electionType, 'College and University Elections')
+                                    and !#strings.equals(election.electionType, 'Government and Public Elections')
+                                    and !#strings.equals(election.electionType, 'Government Employee Elections')
+                                    and !#strings.equals(election.electionType, 'Corporate and Company Elections')
+                                    and !#strings.equals(election.electionType, 'Organization and Association Elections')
+                                    and !#strings.equals(election.electionType, 'Housing Society Elections')
+                                    and !#strings.equals(election.electionType, 'Political Party Elections')
+                                    and !#strings.equals(election.electionType, 'Sports Elections')}">
+                            Other Elections
+                        </option>
+
+                    </select>
+
+                    <input type="hidden" id="electionTypeValue" name="electionType" th:value="${election.electionType}">
+                </div>
+
+                <!-- Custom Election Type -->
+                <div class="form-group" id="customElectionGroup" hidden>
+
+                    <label for="customElectionType">
+                        Enter Custom Election Type *
+                    </label>
+
+                    <input type="text" id="customElectionType" th:value="${election.electionType}"
+                        placeholder="Enter your election type" maxlength="150">
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Election Description *</label>
+
+                    <textarea id="description" name="description" rows="4" maxlength="1000"
+                        placeholder="Write a short description of this election" th:text="${election.description}"
+                        required></textarea>
+                </div>
+
+                <!-- Voting Dates -->
+                <div class="date-grid">
+
+                    <div class="form-group">
+                        <label for="startDate">Voting Start Date *</label>
+
+                        <input type="date" id="startDate" name="startDate" th:value="${election.startDate}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endDate">Voting End Date *</label>
+
+                        <input type="date" id="endDate" name="endDate" th:value="${election.endDate}" required>
+                    </div>
+
+                </div>
+
+                <!-- Eligible Voter Group -->
+                <div class="form-group">
+
+                    <label for="eligibleGroup">
+                        Eligible Voter Group *
+                    </label>
+
+                    <select id="eligibleGroup" name="eligibleGroup" th:data-existing-group="${election.eligibleGroup}"
+                        required disabled>
+
+                        <option value="">Loading eligible groups...</option>
+
+                    </select>
+                </div>
+
+                <!-- Custom Eligible Group -->
+                <div class="form-group" id="customEligibleGroup" hidden>
+
+                    <label for="customEligibleValue">
+                        Enter Custom Eligible Group *
+                    </label>
+
+                    <input type="text" id="customEligibleValue" th:value="${election.eligibleGroup}"
+                        placeholder="Enter eligible voter group" maxlength="150">
+                </div>
+
+                <!-- Positions -->
+                <div class="form-group">
+                    <label for="positions">Number of Positions *</label>
+
+                    <input type="number" id="positions" name="positions" min="1" max="20"
+                        th:value="${election.positions}" required>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Participating Political Parties -->
+                <div class="form-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Participating Political Parties</h3>
+                            <p>
+                                Select the registered parties allowed to
+                                participate in this election.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="party-selection-list" th:if="${not #lists.isEmpty(parties)}">
+
+                        <label class="party-option" th:each="party : ${parties}">
+
+                            <input type="checkbox" name="partyIds" th:value="${party.id}" class="party-checkbox"
+                                th:checked="${selectedPartyIds.contains(party.id)}">
+
+                            <span class="party-option-details">
+
+                                <strong th:text="${party.partyName}">
+                                    Party Name
+                                </strong>
+
+                                <small
+                                    th:text="${party.description != null and !#strings.isEmpty(party.description) ? party.description : 'No description available'}">
+                                    Party Description
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <p class="no-parties-message" th:if="${#lists.isEmpty(parties)}">
+                        No active registered parties are available.
+                        Please add parties first.
+                    </p>
+
+                    <p class="party-selection-hint">
+                        <i class="fas fa-info-circle"></i>
+                        You can select multiple parties.
+                        At least one party must be selected.
+                    </p>
+
+                </div>
+
+                <!-- Information Note -->
+                <div class="notice">
+                    <strong>Note:</strong>
+                    Updated election details and participating parties
+                    will be saved in the SWAMAT database.
+                </div>
+
+                <!-- Form Buttons -->
+                <div class="form-footer">
+
+                    <p><span>*</span> Required fields</p>
+
+                    <div class="form-actions">
+
+                        <a th:href="@{/admin/elections}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="submit-btn" th:disabled="${#lists.isEmpty(parties)}">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

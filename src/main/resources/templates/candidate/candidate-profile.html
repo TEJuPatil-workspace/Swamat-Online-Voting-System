@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Candidate Profile</title>
+
+    <link rel="stylesheet" th:href="@{/css/candidate/candidate-profile.css}">
+
+    <script th:src="@{/js/candidate/candidate-profile.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <a th:href="@{/candidate/dashboard}">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="SWAMAT Logo"
+                 class="logo-img">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <nav class="nav-links">
+
+                <a th:href="@{/candidate/dashboard}">Dashboard</a>
+
+                <a th:href="@{/candidate/apply}">Apply for Election</a>
+
+                <a th:href="@{/candidate/profile}" class="active">My Profile</a>
+
+                <a th:href="@{/candidate/results}">Election Results</a>
+
+            </nav>
+
+            <div class="user">
+
+                <div class="user-avatar"
+                     th:text="${#strings.substring(candidate.fullName, 0, 1)}">
+                    T
+                </div>
+
+                <span class="user-name"
+                      th:text="${candidate.fullName}">
+                    Candidate Name
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="page">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h1>My Profile</h1>
+
+                <p>
+                    View your personal and registration information.
+                </p>
+            </div>
+
+            <a th:href="@{/candidate/dashboard}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- Upload Status Messages -->
+        <div th:if="${successMessage}"
+             class="success-message"
+             th:text="${successMessage}">
+        </div>
+
+        <div th:if="${errorMessage}"
+             class="error-message"
+             th:text="${errorMessage}">
+        </div>
+
+
+        <!-- Profile Header Card -->
+        <section class="profile-header">
+
+            <img th:src="${candidate.profilePhoto != null and !#strings.isEmpty(candidate.profilePhoto)
+                    ? '/uploads/candidates/' + candidate.profilePhoto
+                    : '/images/profile.jpg'}"
+                 alt="Candidate Profile Photo"
+                 class="profile-img"
+                 id="profilePic"
+                 onerror="this.onerror=null; this.src='/images/profile.jpg';">
+
+            <div class="profile-heading-info">
+
+                <h2 th:text="${candidate.fullName}">
+                    Candidate Name
+                </h2>
+
+                <p class="candidate-id">
+                    Candidate ID:
+                    <span th:text="${candidateSwamatId}">SWC0001</span>
+                </p>
+
+                <span class="verified-status">
+                    ● Registered Candidate
+                </span>
+
+            </div>
+
+
+            <!-- Profile Actions -->
+            <div class="profile-actions">
+
+                <!-- Update Profile Photo Form -->
+                <form th:action="@{/candidate/profile/photo}"
+                      method="post"
+                      enctype="multipart/form-data"
+                      class="photo-update-form">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <input type="file"
+                           id="newProfilePhoto"
+                           name="profilePhoto"
+                           accept="image/jpeg,image/png,image/webp"
+                           required>
+
+                    <small id="selectedPhotoName">
+                        JPG, PNG or WEBP (Maximum 2 MB)
+                    </small>
+
+                    <button type="submit" class="update-photo-btn">
+                        Upload Photo
+                    </button>
+
+                </form>
+
+
+                <!-- Print Profile Button -->
+                <button type="button"
+                        class="print-btn"
+                        onclick="printProfile()">
+                    Print Profile
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Personal Information -->
+        <section class="info-section">
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <label>Full Name</label>
+                    <p th:text="${candidate.fullName}">Candidate Name</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Gender</label>
+                    <p th:text="${candidate.gender}">Gender</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Candidate ID</label>
+                    <p th:text="${candidateSwamatId}">SWC0001</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Role</label>
+                    <p th:text="${candidate.role}">CANDIDATE</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact Information -->
+        <section class="info-section">
+
+            <h2 class="section-title">Contact Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <label>Email Address</label>
+                    <p th:text="${candidate.email}">
+                        candidate@example.com
+                    </p>
+                </div>
+
+                <div class="info-item">
+                    <label>Mobile Number</label>
+                    <p th:text="${candidate.mobile}">0000000000</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Registration Information -->
+        <section class="info-section">
+
+            <h2 class="section-title">Registration Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <label>Registration Date</label>
+
+                    <p th:text="${candidate.createdAt != null ? candidate.createdAt : 'Not Available'}">
+                        Registration Date
+                    </p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <label>Candidate Type</label>
+
+                    <p>Registered Candidate</p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <label>Participating Elections</label>
+
+                    <p>
+                        <span th:text="${participatingElections}">0</span>
+                        Elections
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer Note -->
+        <div class="footer-note">
+
+            <p>
+                If any of your profile information is incorrect,
+                please contact the election administrator for assistance.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- Selected File Name -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const photoInput = document.getElementById("newProfilePhoto");
+            const photoName = document.getElementById("selectedPhotoName");
+
+            if (photoInput && photoName) {
+
+                photoInput.addEventListener("change", function () {
+
+                    if (this.files.length > 0) {
+                        photoName.textContent = this.files[0].name;
+                    } else {
+                        photoName.textContent = "JPG, PNG or WEBP (Maximum 2 MB)";
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

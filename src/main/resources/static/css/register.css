@@ -1,0 +1,402 @@
+
+/* =====================================
+   GENERAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 105px 20px 40px;
+    color: #263746;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 40px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo-image {
+    height: 55px;
+    max-width: 180px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Login and Register Buttons */
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 10px 22px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.nav-buttons a:hover {
+    background: #334155;
+    border-color: #94a3b8;
+}
+
+.nav-buttons a.active {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.nav-buttons a.active:hover {
+    background: #1d4ed8;
+}
+
+/* =====================================
+   REGISTRATION CONTAINER
+===================================== */
+
+.register-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 15px auto;
+}
+
+.register-card {
+    width: 100%;
+    background: #ffffff;
+    padding: 38px 40px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.register-card h1 {
+    text-align: center;
+    color: #153c5a;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   FORM FIELDS
+===================================== */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    color: #263c4e;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+    color: #263c4e;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* =====================================
+   REGISTER BUTTON
+===================================== */
+
+#registerForm > button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#registerForm > button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+/* =====================================
+   PASSWORD SHOW / HIDE
+===================================== */
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 65px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 10px;
+    padding: 5px 8px;
+    background: transparent;
+    color: #2563eb;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.password-wrapper button:hover {
+    color: #1d4ed8;
+}
+
+/* =====================================
+   PASSWORD MATCHING MESSAGE
+===================================== */
+
+#passwordMessage {
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* =====================================
+   ERROR AND SUCCESS MESSAGES
+===================================== */
+
+.error-message {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+.success-message {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =====================================
+   LOGIN AND HOME LINKS
+===================================== */
+
+.login-link {
+    text-align: center;
+    margin-top: 23px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.login-link a,
+.back-home {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link a:hover,
+.back-home:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* =====================================
+   SWAMAT ID INFORMATION
+===================================== */
+
+.id-information {
+    background: #eef5fa;
+    border-left: 4px solid #2563eb;
+    padding: 18px;
+    border-radius: 7px;
+    margin: 22px 0;
+}
+
+.id-information h3 {
+    color: #153c5a;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.id-information p {
+    color: #5c6d7b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.id-example {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 11px 13px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.id-example span {
+    color: #34495e;
+}
+
+.id-example strong {
+    color: #2563eb;
+    letter-spacing: 0.5px;
+}
+
+.id-information small {
+    display: block;
+    color: #687785;
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   RESPONSIVENESS
+===================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+        padding: 10px 20px;
+    }
+
+    .logo-image {
+        height: 48px;
+    }
+
+    body {
+        padding: 95px 15px 35px;
+    }
+
+    .register-container {
+        max-width: 500px;
+    }
+
+    .register-card {
+        padding: 30px 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        min-height: 68px;
+        padding: 9px 14px;
+    }
+
+    .logo-image {
+        height: 43px;
+    }
+
+    .nav-buttons {
+        gap: 8px;
+    }
+
+    .nav-buttons a {
+        padding: 8px 13px;
+        font-size: 13px;
+    }
+
+    body {
+        padding: 88px 12px 25px;
+    }
+
+    .register-card {
+        padding: 25px 18px;
+    }
+
+    .register-card h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+        font-size: 14px;
+    }
+
+}

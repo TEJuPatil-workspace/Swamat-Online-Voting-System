@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Election Results</title>
+
+    <link rel="stylesheet" th:href="@{/css/candidate/election-results.css}">
+
+    <script th:src="@{/js/candidate/election-results.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <a th:href="@{/candidate/dashboard}" class="logo-link">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="SWAMAT Logo"
+                 class="logo-img">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <nav class="nav-links">
+
+                <a th:href="@{/candidate/dashboard}">
+                    Dashboard
+                </a>
+
+                <a th:href="@{/candidate/apply}">
+                    Apply for Election
+                </a>
+
+                <a th:href="@{/candidate/profile}">
+                    My Profile
+                </a>
+
+                <a th:href="@{/candidate/results}" class="active">
+                    Election Results
+                </a>
+
+            </nav>
+
+            <div class="user">
+
+                <div class="user-avatar"
+                     th:text="${#strings.substring(candidate.fullName, 0, 1)}">
+                    T
+                </div>
+
+                <span class="user-name"
+                      th:text="${candidate.fullName}">
+                    Candidate Name
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="page">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Election Results</h1>
+
+                <p>
+                    View election results and voting statistics.
+                </p>
+
+                <p th:if="${candidate != null}" class="candidate-details">
+
+                    Candidate:
+                    <strong th:text="${candidate.fullName}">
+                        Candidate Name
+                    </strong>
+
+                    <span class="separator">|</span>
+
+                    SWAMAT ID:
+                    <strong th:text="${candidateSwamatId}">
+                        SWC0001
+                    </strong>
+
+                </p>
+            </div>
+
+            <a th:href="@{/candidate/dashboard}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+
+        <!-- No Approved Elections -->
+        <section th:if="${!resultsAvailable}" class="result-note">
+
+            <h3>No Election Results Available</h3>
+
+            <p>
+                You do not have any approved election applications yet.
+                Results will be available after your application is approved.
+            </p>
+
+        </section>
+
+
+        <!-- Results Content -->
+        <div th:if="${resultsAvailable}">
+
+            <!-- Election Selection -->
+            <section class="filter-section">
+
+                <form th:action="@{/candidate/results}" method="get">
+
+                    <label for="electionSelect">
+                        Select Election
+                    </label>
+
+                    <select id="electionSelect"
+                            name="electionId"
+                            onchange="this.form.submit()"
+                            required>
+
+                        <option th:each="candidateApp : ${approvedApplications}"
+                                th:value="${candidateApp.election.id}"
+                                th:text="${candidateApp.election.electionName}"
+                                th:selected="${selectedElectionId == candidateApp.election.id}">
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </section>
+
+
+            <!-- Election Information -->
+            <section class="election-info">
+
+                <div>
+                    <span class="info-label">Election Name</span>
+
+                    <h2 th:text="${selectedElection.electionName}">
+                        Election Name
+                    </h2>
+                </div>
+
+                <div>
+                    <span class="info-label">Election Period</span>
+
+                    <p>
+                        <span th:text="${selectedElection.startDate}">
+                            Start Date
+                        </span>
+
+                        -
+
+                        <span th:text="${selectedElection.endDate}">
+                            End Date
+                        </span>
+                    </p>
+                </div>
+
+                <div>
+                    <span class="info-label">Election Status</span>
+
+                    <span class="result-status"
+                          th:text="${selectedElection.status}">
+                        Election Status
+                    </span>
+                </div>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="card-icon">🗳️</div>
+
+                    <h3 th:text="${totalVotes}">0</h3>
+
+                    <p>Total Votes</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="card-icon">👥</div>
+
+                    <h3 th:text="${totalCandidates}">0</h3>
+
+                    <p>Total Candidates</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="card-icon">🏆</div>
+
+                    <h3 th:if="${winner != null}"
+                        th:text="${winner.candidateName}">
+                        Winner Name
+                    </h3>
+
+                    <h3 th:if="${winner == null}"
+                        th:text="${totalVotes > 0 ? 'Tie' : 'Not Available'}">
+                        Not Available
+                    </h3>
+
+                    <p>Winning Candidate</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Winner Announcement -->
+            <section class="winner-section">
+
+                <div class="winner-icon">🏆</div>
+
+                <div>
+
+                    <h2>Election Winner</h2>
+
+                    <div th:if="${winner != null}">
+
+                        <h3 th:text="${winner.candidateName}">
+                            Winner Name
+                        </h3>
+
+                        <p>
+                            Received
+                            <strong th:text="${winner.voteCount}">0</strong>
+                            votes
+                        </p>
+
+                    </div>
+
+                    <div th:if="${winner == null}">
+
+                        <h3 th:text="${totalVotes > 0 ? 'No Clear Winner (Tie)' : 'Winner Not Available'}">
+                            Winner Not Available
+                        </h3>
+
+                        <p th:if="${totalVotes == 0}">
+                            No votes have been recorded for this election.
+                        </p>
+
+                        <p th:if="${totalVotes > 0}">
+                            Two or more candidates received the same highest number of votes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Candidate Results Table -->
+            <section class="results-section">
+
+                <div class="section-heading">
+
+                    <h2>Candidate-wise Results</h2>
+
+                    <span>Voting Statistics</span>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Sr. No.</th>
+                                <th>Candidate Name</th>
+                                <th>Party / Group</th>
+                                <th>Total Votes</th>
+                                <th>Vote Percentage</th>
+                                <th>Position</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:if="${#lists.isEmpty(results)}">
+                                <td colspan="6" class="empty-row">
+                                    No candidate results available.
+                                </td>
+                            </tr>
+
+                            <tr th:each="result, stat : ${results}">
+
+                                <td th:text="${stat.count}">1</td>
+
+                                <td th:text="${result.candidateName}">
+                                    Candidate Name
+                                </td>
+
+                                <td th:text="${result.department != null ? result.department : 'Not Available'}">
+                                    Group
+                                </td>
+
+                                <td th:text="${result.voteCount}">0</td>
+
+                                <td th:text="${#numbers.formatDecimal(result.percentage, 1, 2) + '%'}">
+                                    0.00%
+                                </td>
+
+                                <td>
+
+                                    <span class="winner-badge"
+                                          th:if="${winner != null and winner.candidateId == result.candidateId}">
+                                        Winner
+                                    </span>
+
+                                    <span class="position-badge"
+                                          th:unless="${winner != null and winner.candidateId == result.candidateId}"
+                                          th:text="${stat.count + (stat.count == 1 ? 'st' : (stat.count == 2 ? 'nd' : (stat.count == 3 ? 'rd' : 'th')))}">
+                                        2nd
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Print Button -->
+            <div class="actions">
+
+                <button class="print-btn" onclick="printResults()">
+                    Print Election Results
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

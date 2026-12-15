@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Cast Your Vote</title>
+
+    <link rel="stylesheet" th:href="@{/css/voter/voting.css}">
+    <script th:src="@{/js/voter/voting.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <a th:href="@{/voter/elections}" class="logo-link">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="SWAMAT Logo"
+                 class="logo-img">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <nav class="nav-links">
+                <a th:href="@{/voter/elections}" class="active">Elections</a>
+                <a th:href="@{/voter/myvotes}">My Votes</a>
+            </nav>
+
+            <div class="user">
+
+                <div class="user-avatar">
+                    <span th:text="${#strings.substring(voter.fullName, 0, 1)}">V</span>
+                </div>
+
+                <span class="user-name">
+                    Welcome,
+                    <strong th:text="${voter.fullName}">Voter</strong>
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Voting Container -->
+    <main class="container">
+
+        <a th:href="@{/voter/elections}" class="back-link">
+            <i class="arrow">←</i> Back to Elections
+        </a>
+
+        <!-- Page Heading -->
+        <div class="page-heading">
+
+            <h1 class="title">Cast Your Vote</h1>
+
+            <p class="subtitle">
+                Election:
+                <strong th:text="${election.electionName}">
+                    Election Name
+                </strong>
+            </p>
+
+            <p class="instruction">
+                Select your preferred candidate carefully.
+                Your vote is important.
+            </p>
+
+        </div>
+
+
+        <!-- Vote Error Message -->
+        <div th:if="${voteError != null}"
+             class="vote-error"
+             role="alert"
+             th:text="${voteError}">
+            You have already voted in this election.
+        </div>
+
+
+        <!-- No Candidates Available -->
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(approvedCandidates)}">
+
+            <div class="empty-icon">!</div>
+
+            <h2>No Candidates Available</h2>
+
+            <p>
+                There are currently no approved candidates for this election.
+            </p>
+
+            <a th:href="@{/voter/elections}" class="back-button">
+                Back to Elections
+            </a>
+
+        </div>
+
+
+        <!-- Candidate Selection Form -->
+        <form th:if="${!#lists.isEmpty(approvedCandidates)}"
+              th:action="@{/voter/cast-vote}"
+              method="post"
+              onsubmit="return confirmVote()">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <input type="hidden"
+                   name="electionId"
+                   th:value="${election.id}">
+
+
+            <!-- Candidate Grid -->
+            <div class="grid">
+
+                <label class="card"
+                       th:each="candidateApp : ${approvedCandidates}">
+
+                    <input type="radio"
+                           name="candidateId"
+                           th:value="${candidateApp.user.id}"
+                           required>
+
+                    <div class="card-inner">
+
+                        <!-- Candidate Profile Photo -->
+                        <div class="candidate-image-wrapper">
+
+                            <img th:src="${candidateApp.user.profilePhoto != null
+                                and !#strings.isEmpty(candidateApp.user.profilePhoto)
+                                ? '/uploads/candidates/' + candidateApp.user.profilePhoto
+                                : '/images/girl2.jpg'}"
+                                 alt="Candidate Profile"
+                                 class="profile">
+
+                        </div>
+
+
+                        <!-- Candidate Name -->
+                        <h2 th:text="${candidateApp.user.fullName}">
+                            Candidate Name
+                        </h2>
+
+
+                        <!-- Political Party Information -->
+                        <div class="party-details"
+                             th:if="${candidateApp.party != null}">
+
+                            <div class="party-symbol-wrapper">
+
+                                <img th:if="${candidateApp.party.partySymbol != null
+                                    and !#strings.isEmpty(candidateApp.party.partySymbol)}"
+                                     th:src="@{'/uploads/parties/' + ${candidateApp.party.partySymbol}}"
+                                     alt="Political Party Symbol"
+                                     class="party-symbol"
+                                     onerror="this.style.display='none';">
+
+                                <span class="symbol-unavailable"
+                                      th:if="${candidateApp.party.partySymbol == null
+                                          or #strings.isEmpty(candidateApp.party.partySymbol)}">
+                                    Symbol unavailable
+                                </span>
+
+                            </div>
+
+                            <p class="party-name"
+                               th:text="${candidateApp.party.partyName}">
+                                Political Party Name
+                            </p>
+
+                        </div>
+
+
+                        <!-- Independent Candidate -->
+                        <div class="party-details"
+                             th:if="${candidateApp.party == null}">
+
+                            <div class="party-symbol-wrapper">
+                                <span class="independent-symbol">I</span>
+                            </div>
+
+                            <p class="party-name">
+                                Independent Candidate
+                            </p>
+
+                        </div>
+
+
+                        <!-- Candidate Department -->
+                        <p class="department"
+                           th:if="${candidateApp.department != null
+                               and !#strings.isEmpty(candidateApp.department)}">
+
+                            Department:
+                            <span th:text="${candidateApp.department}">
+                                Department
+                            </span>
+
+                        </p>
+
+
+                        <!-- Select Candidate Indicator -->
+                        <div class="select-indicator">
+
+                            <span class="radio-circle"></span>
+
+                            <span>Select Candidate</span>
+
+                        </div>
+
+                    </div>
+
+                </label>
+
+            </div>
+
+
+            <!-- Submit Vote -->
+            <div class="submit-section">
+
+                <p class="privacy-note">
+                    Your vote will be recorded securely.
+                    You cannot change your vote after submission.
+                </p>
+
+                <button type="submit" class="vote-btn">
+                    Submit Vote
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

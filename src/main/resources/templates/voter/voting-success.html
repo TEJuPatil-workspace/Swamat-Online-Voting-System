@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Voting Successful</title>
+
+    <link rel="stylesheet" th:href="@{/css/voter/voting-success.css}">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script th:src="@{/js/voter/voting-success.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <div class="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/swamatLogo.png}"
+                     alt="SWAMAT Logo"
+                     class="logo-img">
+            </a>
+        </div>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <nav class="nav-links">
+                <a th:href="@{/voter/elections}">Elections</a>
+                <a th:href="@{/voter/myvotes}">My Votes</a>
+            </nav>
+
+            <div class="user">
+                <span th:text="'Welcome, ' + ${voter.fullName}">
+                    Welcome, Voter
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Success Message -->
+        <div class="success-message">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Vote Submitted Successfully!</h1>
+
+            <p>
+                Thank you for participating in the election.
+                Your vote has been recorded successfully.
+            </p>
+
+        </div>
+
+        <!-- Confirmation Slip -->
+        <section class="receipt" id="receipt">
+
+            <div class="receipt-header">
+
+                <img th:src="@{/images/swamatLogo.png}"
+                     alt="SWAMAT Logo"
+                     class="receipt-logo">
+
+                <h2>SWAMAT</h2>
+
+                <p>Online Voting System</p>
+
+                <h3>VOTING CONFIRMATION SLIP</h3>
+
+            </div>
+
+            <div class="receipt-body">
+
+                <div class="detail-row">
+                    <span>Voter Name</span>
+                    <strong th:text="${voter.fullName}">Voter Name</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>SWAMAT ID</span>
+                    <strong th:text="${voterSwamatId}">SWV0001</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Election Name</span>
+                    <strong th:text="${vote.election.electionName}">
+                        Election Name
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Selected Candidate</span>
+                    <strong th:text="${vote.candidate.fullName}">
+                        Candidate Name
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Voting Date</span>
+                    <strong th:text="${#temporals.format(vote.votedAt, 'dd MMMM yyyy')}">
+                        Voting Date
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Voting Time</span>
+                    <strong th:text="${#temporals.format(vote.votedAt, 'hh:mm a')}">
+                        Voting Time
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Vote Reference ID</span>
+                    <strong th:text="${vote.id}">1</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Voting Status</span>
+                    <strong class="status">SUCCESSFUL</strong>
+                </div>
+
+            </div>
+
+            <div class="receipt-footer">
+
+                <p>
+                    This slip confirms your participation in the election.
+                </p>
+
+                <p>Thank you for using SWAMAT.</p>
+
+            </div>
+
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+
+            <button type="button" onclick="printReceipt()">
+                Print Confirmation Slip
+            </button>
+
+            <button type="button" onclick="downloadPDF()">
+                Download Confirmation Slip (PDF)
+            </button>
+
+            <a th:href="@{/voter/myvotes}">
+                View My Votes
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

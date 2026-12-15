@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Swamat</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/swamatLogo.png}" alt="SWAMAT Logo" class="logo-image">
+            </a>
+        </div>
+
+        <div class="nav-buttons">
+            <a th:href="@{/login}" class="active">Login</a>
+            <a th:href="@{/register}">Register</a>
+        </div>
+    </nav>
+
+    <!-- Login Container -->
+    <main class="login-container">
+        <div class="login-card">
+
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Sign in to your Swamat account</p>
+
+            <div th:if="${param.error}" class="error-message">
+                Invalid login details. Please try again.
+            </div>
+
+            <div th:if="${param.logout}" class="success-message">
+                You have been logged out successfully.
+            </div>
+
+            <div th:if="${param.passwordChanged}" class="success-message">
+                Password changed successfully! Please log in with your new password.
+            </div>
+
+            <form id="loginForm" th:action="@{/login}" method="post">
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your registered email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Select Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Choose your role</option>
+                        <option value="VOTER">Voter</option>
+                        <option value="CANDIDATE">Candidate</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password"
+                               placeholder="Enter your password" required>
+                        <button type="button" id="togglePassword">Show</button>
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="remember-me">
+                    <label for="remember-me">
+                        <input type="checkbox" id="remember-me" name="remember-me">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="login-submit">Login</button>
+
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <a th:href="@{/register}">Register here</a>
+            </p>
+
+            <a th:href="@{/}" class="back-home">Back to Home</a>
+
+        </div>
+    </main>
+
+    <script th:src="@{/js/login.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Candidate Dashboard</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/candidate/candidate-dashboard.css}">
+
+    <script th:src="@{/js/candidate/candidate-dashboard.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <div class="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/swamatLogo.png}"
+                     alt="SWAMAT Logo"
+                     class="logo-img">
+            </a>
+        </div>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-content" id="navbarContent">
+
+            <nav class="nav-links">
+
+                <a th:href="@{/candidate/dashboard}" class="active">
+                    Dashboard
+                </a>
+
+                <a th:href="@{/candidate/apply}">
+                    Apply for Election
+                </a>
+
+                <a th:href="@{/candidate/profile}">
+                    My Profile
+                </a>
+
+                <a th:href="@{/candidate/results}">
+                    Election Results
+                </a>
+
+            </nav>
+
+            <div class="user">
+
+                <div class="user-avatar"
+                     th:text="${#strings.substring(candidate.fullName, 0, 1)}">
+                    T
+                </div>
+
+                <span th:text="${candidate.fullName}">
+                    Candidate Name
+                </span>
+
+                <form th:action="@{/logout}" method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Dashboard -->
+    <main class="page">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <h1>Candidate Dashboard</h1>
+
+                <p>
+                    Welcome to your SWAMAT candidate portal.
+                    Manage your profile and monitor your election participation.
+                </p>
+            </div>
+
+            <div class="candidate-id">
+
+                <span>Candidate ID</span>
+
+                <h3 th:text="${candidateSwamatId}">
+                    SWC0001
+                </h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- Candidate Profile -->
+        <section class="profile-card">
+
+            <img th:src="${candidate.profilePhoto != null and !#strings.isEmpty(candidate.profilePhoto)
+                    ? '/uploads/candidates/' + candidate.profilePhoto
+                    : '/images/profile.jpg'}"
+                 alt="Candidate Profile Photo"
+                 class="profile-avatar"
+                 style="object-fit: cover;"
+                 onerror="this.onerror=null; this.src='/images/profile.jpg';">
+
+            <div class="profile-info">
+
+                <h2 th:text="${candidate.fullName}">
+                    Candidate Name
+                </h2>
+
+                <p th:text="${candidate.role}">
+                    CANDIDATE
+                </p>
+
+                <span class="profile-status">
+                    Registered Candidate
+                </span>
+
+            </div>
+
+            <a th:href="@{/candidate/profile}"
+               class="profile-btn">
+                View Profile
+            </a>
+
+        </section>
+
+
+        <!-- Dashboard Summary -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="card-icon">🗳️</div>
+
+                <h3 th:text="${participatingElections}">
+                    0
+                </h3>
+
+                <p>Participating Elections</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="card-icon">📋</div>
+
+                <h3 th:text="${ongoingElections}">
+                    0
+                </h3>
+
+                <p>Ongoing Elections</p>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="card-icon">🏆</div>
+
+                <h3 th:text="${completedElections}">
+                    0
+                </h3>
+
+                <p>Completed Elections</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Election Participation -->
+        <section class="election-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Election Participation</h2>
+                    <p>
+                        View the elections you have applied for and their application status.
+                    </p>
+                </div>
+
+                <a th:href="@{/candidate/apply}" class="apply-link">
+                    Apply for Election
+                </a>
+
+            </div>
+
+
+            <!-- Candidate Applications -->
+            <div th:if="${candidateApplications != null and !#lists.isEmpty(candidateApplications)}">
+
+                <div class="election-card"
+                     th:each="candidateApp : ${candidateApplications}">
+
+                    <div class="election-details">
+
+                        <h3 th:text="${candidateApp.election.electionName}">
+                            Election Name
+                        </h3>
+
+                        <p th:text="${candidateApp.election.description != null and !#strings.isEmpty(candidateApp.election.description) ? candidateApp.election.description : 'No description available.'}">
+                            Election Description
+                        </p>
+
+                        <div class="election-meta">
+
+                            <span>
+                                <strong>Start Date:</strong>
+                                <span th:text="${candidateApp.election.startDate}">
+                                    Start Date
+                                </span>
+                            </span>
+
+                            <span>
+                                <strong>End Date:</strong>
+                                <span th:text="${candidateApp.election.endDate}">
+                                    End Date
+                                </span>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <span class="status"
+                          th:classappend="${candidateApp.status != null ? ' ' + #strings.toLowerCase(candidateApp.status) : ''}"
+                          th:text="${candidateApp.status}">
+                        PENDING
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- No Applications -->
+            <div th:if="${candidateApplications == null or #lists.isEmpty(candidateApplications)}"
+                 class="empty-state">
+
+                <h3>No Election Applications Yet</h3>
+
+                <p>
+                    You have not applied for any election.
+                    Browse the available elections and submit your application to participate.
+                </p>
+
+                <a th:href="@{/candidate/apply}" class="profile-btn">
+                    Apply for Election
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

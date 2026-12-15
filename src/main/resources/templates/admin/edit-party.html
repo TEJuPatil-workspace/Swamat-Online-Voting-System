@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Party - SWAMAT</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin/manage-parties.css}">
+    <link rel="stylesheet" th:href="@{/css/admin/edit-party.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="topbar">
+
+        <a th:href="@{/admin/dashboard}" class="logo-link">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="SWAMAT Logo" class="logo-img">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                type="button" aria-label="Toggle navigation"
+                aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="navbar-content" id="navbarContent">
+
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/manage-elections}">Elections</a>
+            <a th:href="@{/admin/manage-candidates}">Candidates</a>
+            <a th:href="@{/admin/manage-voters}">Voters</a>
+            <a th:href="@{/admin/parties}" class="active">Parties</a>
+
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <button type="submit" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="page">
+
+        <div class="page-heading">
+
+            <div>
+                <h1>Edit Party</h1>
+                <p>Update the registered political party details.</p>
+            </div>
+
+            <a th:href="@{/admin/parties}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Parties
+            </a>
+
+        </div>
+
+
+        <!-- Success and Error Messages -->
+        <div th:if="${success}"
+             class="success-message"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="error-message"
+             th:text="${error}">
+        </div>
+
+
+        <!-- Edit Party Form -->
+        <section class="party-form-section">
+
+            <h2>
+                <i class="fas fa-edit"></i> Party Information
+            </h2>
+
+            <form th:action="@{/admin/edit-party/{id}(id=${party.id})}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  id="editPartyForm">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+
+                <!-- Party Name -->
+                <div class="form-group">
+
+                    <label for="partyName">Party Name *</label>
+
+                    <input type="text"
+                           id="partyName"
+                           name="partyName"
+                           th:value="${party.partyName}"
+                           maxlength="100"
+                           placeholder="Enter political party name"
+                           required>
+
+                </div>
+
+
+                <!-- Party Description -->
+                <div class="form-group">
+
+                    <label for="description">Party Description</label>
+
+                    <textarea id="description"
+                              name="description"
+                              rows="4"
+                              maxlength="1000"
+                              placeholder="Enter party description"
+                              th:text="${party.description}"></textarea>
+
+                </div>
+
+
+                <!-- Party Status -->
+                <div class="form-group">
+
+                    <label for="status">Party Status *</label>
+
+                    <select id="status"
+                            name="status"
+                            required>
+
+                        <option value="ACTIVE"
+                                th:selected="${party.status == 'ACTIVE'}">
+                            ACTIVE
+                        </option>
+
+                        <option value="INACTIVE"
+                                th:selected="${party.status == 'INACTIVE'}">
+                            INACTIVE
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Active parties are available for new candidate
+                        applications. Inactive parties cannot be selected
+                        by new candidates.
+                    </small>
+
+                </div>
+
+
+                <!-- Current Party Symbol -->
+                <div class="form-group">
+
+                    <label>Current Party Symbol</label>
+
+                    <div class="current-symbol">
+
+                        <img th:if="${party.partySymbol != null}"
+                             th:src="@{/uploads/parties/{file}(file=${party.partySymbol})}"
+                             alt="Current Party Symbol"
+                             id="currentSymbol">
+
+                        <span th:if="${party.partySymbol == null}">
+                            No symbol uploaded
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Change Party Symbol -->
+                <div class="form-group">
+
+                    <label for="partySymbol">Change Party Symbol</label>
+
+                    <input type="file"
+                           id="partySymbol"
+                           name="partySymbol"
+                           accept=".jpg,.jpeg,.png,.webp">
+
+                    <small>
+                        Leave this field empty to keep the current symbol.
+                        JPG, PNG or WEBP. Maximum size: 2 MB.
+                    </small>
+
+                </div>
+
+
+                <!-- New Symbol Preview -->
+                <div class="symbol-preview"
+                     id="symbolPreviewContainer"
+                     style="display: none;">
+
+                    <p>New Symbol Preview</p>
+
+                    <img id="symbolPreview"
+                         alt="New party symbol preview">
+
+                </div>
+
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+
+                    <a th:href="@{/admin/parties}"
+                       class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i> Update Party
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <script th:src="@{/js/admin/edit-party.js}"></script>
+
+</body>
+</html>

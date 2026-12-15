@@ -1,0 +1,393 @@
+
+/* General Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #102c46, #1b5278);
+    min-height: 100vh;
+    padding: 115px 20px 40px;
+}
+
+/* Navbar - Same as Login Page */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 10px 40px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo-image {
+    height: 55px;
+    max-width: 180px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid #64748b;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-buttons a:hover,
+.nav-buttons a.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* Success Container */
+
+.success-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.success-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+    text-align: center;
+}
+
+/* Success Icon */
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    background: #e4f5ec;
+    color: #218653;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    margin: 0 auto 18px;
+}
+
+.success-card > h1 {
+    color: #153c5a;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.success-message {
+    color: #687785;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Confirmation Slip */
+
+.confirmation-slip {
+    border: 1px solid #cbd5df;
+    border-radius: 9px;
+    padding: 28px;
+    text-align: left;
+    background: #ffffff;
+}
+
+.slip-header {
+    text-align: center;
+}
+
+.slip-header h2 {
+    color: #1b6ea8;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.slip-header p {
+    color: #687785;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.slip-header h3 {
+    color: #153c5a;
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+.slip-divider {
+    height: 2px;
+    background: #1b6ea8;
+    margin: 20px 0;
+}
+
+/* Registration Details */
+
+.registration-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5ebf0;
+}
+
+.detail-row span {
+    color: #687785;
+}
+
+.detail-row strong {
+    color: #263c4e;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Generated Swamat ID */
+
+.generated-id {
+    background: #eef5fa;
+    border: 1px dashed #1b6ea8;
+    border-radius: 8px;
+    padding: 22px 15px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.generated-id p {
+    color: #687785;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.generated-id h2 {
+    color: #1b6ea8;
+    font-size: 29px;
+    margin: 12px 0;
+    letter-spacing: 2px;
+}
+
+.generated-id small {
+    color: #526779;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.slip-footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #687785;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Action Buttons */
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.action-buttons button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.print-btn {
+    background: #1b6ea8;
+    color: #ffffff;
+}
+
+.print-btn:hover {
+    background: #124f7c;
+}
+
+.download-btn {
+    background: #eaf2f8;
+    color: #1b6ea8;
+    border: 1px solid #1b6ea8 !important;
+}
+
+.download-btn:hover {
+    background: #d9e9f5;
+}
+
+.download-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Login Link */
+
+.login-link {
+    display: inline-block;
+    margin-top: 23px;
+    color: #1b6ea8;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+/* Print Settings */
+
+@media print {
+
+    body {
+        background: #ffffff;
+        min-height: auto;
+        padding: 0;
+    }
+
+    .navbar,
+    .success-icon,
+    .success-card > h1,
+    .success-message,
+    .action-buttons,
+    .login-link {
+        display: none !important;
+    }
+
+    .success-container {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .success-card {
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .confirmation-slip {
+        border: 1px solid #777;
+        padding: 30px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+        padding: 10px 18px;
+    }
+
+    .logo-image {
+        height: 48px;
+        max-width: 150px;
+    }
+
+    .nav-buttons {
+        gap: 8px;
+    }
+
+    .nav-buttons a {
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+
+    body {
+        padding: 95px 15px 25px;
+    }
+
+    .success-container {
+        margin: 15px auto;
+    }
+
+    .success-card {
+        padding: 25px 18px;
+    }
+
+    .confirmation-slip {
+        padding: 20px 15px;
+    }
+
+    .detail-row {
+        font-size: 13px;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding: 10px 12px;
+    }
+
+    .logo-image {
+        height: 42px;
+        max-width: 120px;
+    }
+
+    .nav-buttons a {
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+
+    .success-card {
+        padding: 22px 12px;
+    }
+
+    .confirmation-slip {
+        padding: 17px 10px;
+    }
+
+    .slip-header h3 {
+        font-size: 15px;
+    }
+
+    .detail-row {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .generated-id h2 {
+        font-size: 24px;
+    }
+
+    .action-buttons button {
+        font-size: 13px;
+    }
+}

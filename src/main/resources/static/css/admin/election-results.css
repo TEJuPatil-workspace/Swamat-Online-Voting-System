@@ -1,0 +1,579 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding-top: 90px;
+}
+
+/* ================= NAVIGATION BAR ================= */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 75px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    z-index: 1000;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    width: 145px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.navbar-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 30px;
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #ffffff;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.user form {
+    margin: 0;
+}
+
+.logout-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* ================= MAIN PAGE ================= */
+
+.page {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    color: #0f172a;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.print-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+}
+
+.print-btn:hover {
+    background: #1e40af;
+}
+
+
+/* ================= ELECTION SELECTOR ================= */
+
+.selection-card {
+    background: white;
+    padding: 22px;
+    border-radius: 11px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.selection-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+.selection-card select {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+}
+
+.selection-card select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ================= SUMMARY CARDS ================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.09);
+}
+
+.summary-card span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.summary-card h2 {
+    color: #0f172a;
+    font-size: 24px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.summary-card .completed {
+    color: #15803d;
+}
+
+.summary-card .other-status {
+    color: #2563eb;
+}
+
+
+/* ================= WINNER CARD ================= */
+
+.winner-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #eaf2ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.winner-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+.winner-card span {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.winner-card h2 {
+    color: #1e40af;
+    font-size: 23px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.winner-card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.no-winner-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.no-winner-card h2 {
+    color: #334155;
+}
+
+
+/* ================= RESULTS TABLE ================= */
+
+.results-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+    color: #0f172a;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #f1f5f9;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+th {
+    color: #334155;
+    font-weight: 600;
+}
+
+td {
+    color: #475569;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.winner-row {
+    background: #f0fdf4;
+}
+
+.position-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+.empty-row {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+
+/* ================= EMPTY SELECTION ================= */
+
+.empty-selection {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 55px 25px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-selection h2 {
+    color: #0f172a;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.empty-selection p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1100px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .navbar-content {
+        margin-left: 18px;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navbar-content {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin-left: 0;
+        gap: 15px;
+        padding: 12px 0 5px;
+    }
+
+    .navbar-content.show {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 5px 0;
+        font-size: 14px;
+    }
+
+    .user {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .winner-card {
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .winner-card h2 {
+        font-size: 20px;
+    }
+
+    .results-section {
+        padding: 16px;
+    }
+
+    th,
+    td {
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    .logo-img {
+        width: 125px;
+    }
+}
+
+
+/* ================= PRINT STYLING ================= */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 15mm;
+    }
+
+    body {
+        padding-top: 0;
+        background: white;
+        color: #000;
+    }
+
+    .topbar,
+    .print-btn,
+    .selection-card,
+    .empty-selection {
+        display: none !important;
+    }
+
+    .page {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .summary-card,
+    .results-section,
+    .winner-card {
+        box-shadow: none;
+        break-inside: avoid;
+        border: 1px solid #ddd;
+    }
+
+    .table-container {
+        overflow: visible;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    th,
+    td {
+        color: #000;
+    }
+
+    tbody tr:hover {
+        background: transparent;
+    }
+}

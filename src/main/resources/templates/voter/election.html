@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWAMAT - Elections</title>
+
+    <link rel="stylesheet" th:href="@{/css/voter/election.css}">
+
+    <script th:src="@{/js/voter/election.js}" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <!-- Logo -->
+        <a th:href="@{/voter/elections}" class="logo-link">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="SWAMAT Logo"
+                 class="logo-img">
+        </a>
+
+        <!-- Hamburger Button -->
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navbarContent">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Content -->
+        <div class="navbar-content" id="navbarContent">
+
+            <!-- Navigation Links -->
+            <nav class="nav-links">
+
+                <a th:href="@{/voter/elections}" class="active">
+                    Elections
+                </a>
+
+                <a th:href="@{/voter/myvotes}">
+                    My Votes
+                </a>
+
+            </nav>
+
+            <!-- Voter Information -->
+            <div class="user">
+
+                <div class="user-avatar"
+                     th:text="${#strings.substring(voter.fullName, 0, 1)}">
+                    V
+                </div>
+
+                <span class="user-name">
+                    Welcome,
+                    <strong th:text="${voter.fullName}">
+                        Voter Name
+                    </strong>
+                </span>
+
+                <!-- Secure Logout -->
+                <form th:action="@{/logout}" method="post">
+
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Election Section -->
+    <main class="page">
+
+        <h1>Available Elections</h1>
+
+        <p>
+            Select an election to view its candidates and cast your vote.
+        </p>
+
+
+        <!-- Election Cards -->
+        <section class="election-grid">
+
+            <!-- No Elections Message -->
+            <div th:if="${#lists.isEmpty(elections)}"
+                 class="election-card empty-election">
+
+                <h2>No Elections Available</h2>
+
+                <p>
+                    There are currently no elections available.
+                    Please check again later.
+                </p>
+
+            </div>
+
+
+            <!-- Dynamic Election Cards -->
+            <div class="election-card"
+                 th:each="election : ${elections}">
+
+                <h2 th:text="${election.electionName}">
+                    Election Name
+                </h2>
+
+                <p th:text="${election.description != null
+                              ? election.description
+                              : 'Participate in this election and choose your representative.'}">
+                    Election Description
+                </p>
+
+                <!-- Election Start Date and Status -->
+                <div class="meta">
+
+                    <span>
+                        Start Date:
+                        <strong th:text="${election.startDate}">
+                            Start Date
+                        </strong>
+                    </span>
+
+                    <span class="status"
+                          th:classappend="${election.status == 'Ongoing'
+                              ? ' OPEN'
+                              : (election.status == 'Upcoming'
+                                  ? ' SOON' : ' CLOSED')}"
+                          th:text="${election.status == 'Ongoing'
+                              ? 'OPEN'
+                              : (election.status == 'Upcoming'
+                                  ? 'SOON' : 'CLOSED')}">
+                        STATUS
+                    </span>
+
+                </div>
+
+                <!-- Election End Date -->
+                <div class="meta">
+
+                    <span>
+                        End Date:
+                        <strong th:text="${election.endDate}">
+                            End Date
+                        </strong>
+                    </span>
+
+                </div>
+
+                <!-- Ongoing Election -->
+                <a th:if="${election.status == 'Ongoing'}"
+                   th:href="@{/voter/voting(electionId=${election.id})}"
+                   class="vote-btn">
+                    Vote Now
+                </a>
+
+                <!-- Upcoming Election -->
+                <button th:if="${election.status == 'Upcoming'}"
+                        class="vote-btn"
+                        type="button"
+                        disabled>
+                    Voting Not Started
+                </button>
+
+                <!-- Completed Election -->
+                <button th:if="${election.status == 'Completed'}"
+                        class="vote-btn"
+                        type="button"
+                        disabled>
+                    Voting Closed
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

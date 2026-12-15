@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | Swamat</title>
+
+    <link rel="stylesheet" th:href="@{/css/registration-success.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    
+<!-- Navbar -->
+
+<!-- Navbar -->
+<nav class="navbar">
+
+    <div class="logo">
+        <a th:href="@{/}">
+            <img th:src="@{/images/swamatLogo.png}"
+                 alt="Swamat Logo"
+                 class="logo-image">
+        </a>
+    </div>
+
+    <div class="nav-buttons">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/login}">Login</a>
+    </div>
+
+</nav>
+
+    <!-- Success Message -->
+    <div class="success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">
+                &#10003;
+            </div>
+
+            <h1>Registration Successful!</h1>
+
+            <p class="success-message">
+                Congratulations! Your Swamat account has been
+                successfully created.
+            </p>
+
+            <!-- Registration Confirmation Slip -->
+            <div class="confirmation-slip" id="registrationSlip">
+
+                <div class="slip-header">
+                    <h2>SWAMAT</h2>
+                    <p>Online Voting System</p>
+                    <h3>REGISTRATION CONFIRMATION SLIP</h3>
+                </div>
+
+                <div class="slip-divider"></div>
+
+                <div class="registration-details">
+
+                    <div class="detail-row">
+                        <span>Full Name</span>
+                        <strong th:text="${fullName}">Full Name</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Email Address</span>
+                        <strong th:text="${email}">Email Address</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Mobile Number</span>
+                        <strong th:text="${mobile}">Mobile Number</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Gender</span>
+                        <strong th:text="${gender}">Gender</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Role</span>
+                        <strong th:text="${role}">Role</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Registration Date</span>
+                        <strong th:text="${registrationDate}">Registration Date</strong>
+                    </div>
+
+                </div>
+
+                <!-- Generated Swamat ID -->
+                <div class="generated-id">
+
+                    <p>YOUR SWAMAT ID</p>
+
+                    <h2 th:text="${swamatId}">SWV1001</h2>
+
+                    <small>
+                        Keep your Swamat ID safe.
+                        You will need it to access your account.
+                    </small>
+
+                </div>
+
+                <div class="slip-footer">
+                    <p>
+                        This is your official registration confirmation
+                        for the Swamat Online Voting System.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+
+                <button type="button"
+                        onclick="window.print()"
+                        class="print-btn">
+                    Print Registration Slip
+                </button>
+
+                <button type="button"
+                        class="download-btn"
+                        id="downloadBtn">
+                    Download Registration Slip (PDF)
+                </button>
+
+            </div>
+
+            <a th:href="@{/login}" class="login-link">
+                Proceed to Login
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+
+    <!-- Registration Success JavaScript -->
+    <script th:src="@{/js/registration-success.js}"></script>
+
+</body>
+</html>
